@@ -6,6 +6,6 @@
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundlePackageType</key><string>XPC!</string>
 <key>CFBundleDisplayName</key><string>$(RMM_DISPLAY_NAME)</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
 <key>NSExtension</key><dict><key>NSExtensionPointIdentifier</key><string>com.apple.FinderSync</string><key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).FinderExtension</string></dict>
 </dict></plist>
