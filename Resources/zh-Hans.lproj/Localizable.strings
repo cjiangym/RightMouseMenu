@@ -164,3 +164,14 @@
 "Quit and Reopen" = "退出并重新打开";
 "Later" = "稍后";
 "Reopen %@ to use the hidden files menu with the new permission." = "重新打开 %@ 后，即可使用新授权的隐藏文件菜单。";
+
+"Check for Updates…" = "检查更新…";
+"Automatically check for updates" = "自动检查更新";
+"Check Now" = "立即检查";
+"Version %@ is available" = "发现新版 %@";
+"You can turn automatic update checks back on in About." = "你可以在「关于」中重新开启自动检查更新。";
+"Install Update" = "安装更新";
+"Skip This Version" = "跳过此版本";
+"Stop checking for updates automatically" = "不再自动检查更新";
+"No release notes are available." = "暂无更新说明。";
+"About %@" = "关于 %@";

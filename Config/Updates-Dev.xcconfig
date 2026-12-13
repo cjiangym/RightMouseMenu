@@ -1,0 +1,2 @@
+RMM_UPDATE_FEED = http:/$()/localhost:8765/appcast.xml
+RMM_UPDATE_KEY = a/hRfZsIve3DCyfENqqlQSWoMwiMAgvyb+e9TBMSjo0=

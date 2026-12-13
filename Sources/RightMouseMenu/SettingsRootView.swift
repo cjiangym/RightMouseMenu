@@ -25,6 +25,7 @@ struct SettingsRootView: View {
     @AppStorage("appearance") private var appearance = "System"
     @AppStorage(SettingsRootView.hideDockIconKey) private var hideDockIcon = true
     @Binding var language: String
+    @ObservedObject var updates: AppUpdates
     @State private var loginStatus = SMAppService.mainApp.status
     @State private var loginError: String?
     @State private var extensionEnabled: Bool?
@@ -32,7 +33,7 @@ struct SettingsRootView: View {
     @State private var accessibilityAllowed = AXIsProcessTrusted()
     @State private var showAccessibilityRestart = false
     @State private var accessibilityRequested = false
-    @State private var selection: SettingsTab = .general
+    @Binding var selection: SettingsTab
 
     private func localized(_ key: String) -> String {
         SharedSettings.localized(key, language: language)
@@ -89,9 +90,9 @@ struct SettingsRootView: View {
         .environment(\.locale, language == "中文" ? Locale(identifier: "zh-Hans") : language == "English" ? Locale(identifier: "en") : .current)
     }
 
-    /// "0.1.0 (abc1234)", or "0.1.0 (abc1234 - dirty)" when built from uncommitted changes.
+    /// Includes the Git revision and a dirty marker when built from uncommitted changes.
     private var versionDescription: String {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.0"
         guard let revision = Bundle.main.object(forInfoDictionaryKey: "GitRevision") as? String, !revision.isEmpty else { return version }
         return "\(version) (\(revision))"
     }
@@ -113,6 +114,14 @@ struct SettingsRootView: View {
             Text(String(format: localized("Version %@"), versionDescription)).foregroundStyle(.secondary)
             // Tells the development (.dev) and installed copies apart when both are open.
             Text(Bundle.main.bundleIdentifier ?? "").font(.callout.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+            HStack(spacing: 16) {
+                Toggle(localized("Automatically check for updates"), isOn: Binding(
+                    get: { updates.automaticallyChecks },
+                    set: { updates.setAutomaticallyChecks($0) }
+                ))
+                Button(localized("Check Now")) { updates.check() }
+                    .disabled(!updates.canCheck)
+            }.padding(.top, 8)
             Text(localized("Powered by Stone Wang")).padding(.top, 8)
             Spacer()
         }.frame(maxWidth: .infinity, alignment: .leading)

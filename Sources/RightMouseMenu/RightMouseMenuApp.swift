@@ -1,6 +1,7 @@
 import SwiftUI
 
 final class MenuRequestReceiver: NSObject, NSApplicationDelegate {
+    @MainActor lazy var updates = AppUpdates()
     private var requestWatcher: DispatchSourceFileSystemObject?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -11,6 +12,7 @@ final class MenuRequestReceiver: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        updates.start()
         let defaults = SharedSettings.defaults
         for command in ContextCommand.allCases where command.isTab && defaults.object(forKey: command.rawValue) == nil {
             defaults.set(command.initialEnabled, forKey: command.rawValue)
@@ -62,6 +64,7 @@ final class MenuRequestReceiver: NSObject, NSApplicationDelegate {
 struct RightMouseMenuApp: App {
     @NSApplicationDelegateAdaptor(MenuRequestReceiver.self) private var receiver
     @Environment(\.openWindow) private var openWindow
+    @State private var settingsTab: SettingsTab = .general
     @AppStorage("language", store: SharedSettings.defaults) private var language = "System"
 
     static let displayName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "RightMouseMenu"
@@ -73,19 +76,41 @@ struct RightMouseMenuApp: App {
 
     var body: some Scene {
         Window("RightMouseMenu", id: "settings") {
-            SettingsRootView(language: $language)
+            SettingsRootView(language: $language, updates: receiver.updates, selection: $settingsTab)
                 .frame(minWidth: 720, minHeight: 500)
         }
         .windowResizability(.contentSize)
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button(String(format: SharedSettings.localized("About %@", language: language), Self.displayName)) {
+                    settingsTab = .about
+                    openWindow(id: "settings")
+                    NSApp.activate()
+                }
+                CheckForUpdatesButton(language: language, updates: receiver.updates)
+            }
+        }
 
         MenuBarExtra(Self.displayName, systemImage: Self.menuBarIcon) {
             Button(SharedSettings.localized("Open Settings…", language: language)) {
                 openWindow(id: "settings")
                 NSApp.activate()
             }
+            CheckForUpdatesButton(language: language, updates: receiver.updates)
             Divider()
             Button(SharedSettings.localized("Quit RightMouseMenu", language: language)) { NSApp.terminate(nil) }
         }
         .menuBarExtraStyle(.menu)
+    }
+}
+
+
+private struct CheckForUpdatesButton: View {
+    let language: String
+    @ObservedObject var updates: AppUpdates
+
+    var body: some View {
+        Button(SharedSettings.localized("Check for Updates…", language: language)) { updates.check() }
+            .disabled(!updates.canCheck)
     }
 }
