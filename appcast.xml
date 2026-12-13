@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>RightMouseMenu Updates</title>
+    <link>https://raw.githubusercontent.com/w8y56f/RightMouseMenu/updates/appcast.xml</link>
+    <sparkle:bundleIdentifier>com.stone.rightmousemenu</sparkle:bundleIdentifier>
+    <item>
+      <title>RightMouseMenu 1.1.0</title>
+      <pubDate>Sun, 13 Dec 2026 05:52:44 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description sparkle:descriptionFormat="plain-text">新增应用内检查更新。可在「关于」中设置自动检查，手动检查随时可用。
+Sparkle 验证更新清单和安装包，下载完成后可安装并重启。
+
+Added in-app updates. Manage automatic checks in About or check manually at any time. Sparkle verifies the feed and download before you install and relaunch.</description>
+      <enclosure url="https://github.com/w8y56f/RightMouseMenu/releases/download/v1.1.0/RightMouseMenu-1.1.0-universal.dmg" length="2398618" type="application/octet-stream" sparkle:edSignature="c1v1B2c0J751X+QdISMlDviKKR+itCE8EtwcRoqtOjLKsFy8vNuebWoma6PJztnn8T3udazI/h0qbDHNagmzDg=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: xjoFUmm3HEhHOzcPP74IrpcFposGBJRY1ldct4QUg2E9Lvs6MtiLDM6kAvTv5mQRSh4Rr+YWsMuyMBSoHuMlDw==
+length: 1639
+-->
