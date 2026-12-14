@@ -6,19 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://raw.githubusercontent.com/w8y56f/RightMouseMenu/updates/appcast.xml</link>
     <sparkle:bundleIdentifier>com.stone.rightmousemenu</sparkle:bundleIdentifier>
     <item>
-      <title>RightMouseMenu 1.1.0</title>
-      <pubDate>Sun, 13 Dec 2026 05:52:44 +0000</pubDate>
-      <sparkle:version>2</sparkle:version>
-      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <title>RightMouseMenu 1.2.0</title>
+      <pubDate>Mon, 14 Dec 2026 14:34:26 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description sparkle:descriptionFormat="plain-text">新增应用内检查更新。可在「关于」中设置自动检查，手动检查随时可用。
-Sparkle 验证更新清单和安装包，下载完成后可安装并重启。
-
-Added in-app updates. Manage automatic checks in About or check manually at any time. Sparkle verifies the feed and download before you install and relaunch.</description>
-      <enclosure url="https://github.com/w8y56f/RightMouseMenu/releases/download/v1.1.0/RightMouseMenu-1.1.0-universal.dmg" length="2398618" type="application/octet-stream" sparkle:edSignature="c1v1B2c0J751X+QdISMlDviKKR+itCE8EtwcRoqtOjLKsFy8vNuebWoma6PJztnn8T3udazI/h0qbDHNagmzDg=="></enclosure>
+      <description sparkle:descriptionFormat="plain-text">Bring Finder menu dialogs to the foreground when creating symbolic links, hard links, or custom files.
+Keep retry prompts and error alerts visible above Finder.</description>
+      <enclosure url="https://github.com/w8y56f/RightMouseMenu/releases/download/v1.2.0/RightMouseMenu-1.2.0-universal.dmg" length="2398841" type="application/octet-stream" sparkle:edSignature="FGo/TTWhpuFSPnVtriJv7zjE8hDKPoA6+sC1kUnPomFwWSSlgAeu87chNX9BZjPsPjHbAW6lNHGslgjDDsV3Dg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: xjoFUmm3HEhHOzcPP74IrpcFposGBJRY1ldct4QUg2E9Lvs6MtiLDM6kAvTv5mQRSh4Rr+YWsMuyMBSoHuMlDw==
-length: 1639
+edSignature: VcZ947YOlX7IFuOmPqcToDwLGXC00qodAHHbpfsBZ7JvWN4lCdM+qb+1HdbjAzO+ppRbQF7u9hrJ+2g6tGO8DA==
+length: 1463
 -->
