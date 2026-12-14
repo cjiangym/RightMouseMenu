@@ -133,8 +133,7 @@ enum MenuActions {
         panel.directoryURL = source.deletingLastPathComponent()
         panel.nameFieldStringValue = source.lastPathComponent + " " + SharedSettings.localized(hard ? "Hard Link" : "Symbolic Link")
 
-        NSApp.activate()
-        while panel.runModal() == .OK, let destination = panel.url {
+        while runForegroundModal(for: panel, panel.runModal) == .OK, let destination = panel.url {
             guard let mode = LinkSource.mode(at: source),
                   mode == S_IFREG || (!hard && mode == S_IFDIR) else {
                 throw failure("The source is no longer available or cannot be linked.")
@@ -147,7 +146,7 @@ enum MenuActions {
             let code = errno
             if code == EEXIST {
                 let alert = NSAlert(error: failure("An item with that name already exists. Choose another name."))
-                alert.runModal()
+                runForegroundModal(for: alert.window, alert.runModal)
                 continue
             }
             if hard && code == EXDEV {
@@ -169,8 +168,7 @@ enum MenuActions {
         alert.accessoryView = input
         alert.window.initialFirstResponder = input
 
-        NSApp.activate()
-        while alert.runModal() == .alertFirstButtonReturn {
+        while runForegroundModal(for: alert.window, alert.runModal) == .alertFirstButtonReturn {
             if let ext = SharedSettings.fileExtension(from: input.stringValue) { return ext }
             alert.informativeText = SharedSettings.localized("Use 1–32 letters (A–Z), numbers, hyphens, or underscores.")
             input.selectText(nil)
@@ -204,10 +202,20 @@ enum MenuActions {
 
     static func report(_ error: Error) {
         DispatchQueue.main.async {
-            NSApp.activate()
             let alert = NSAlert(error: error)
-            alert.runModal()
+            runForegroundModal(for: alert.window, alert.runModal)
         }
+    }
+
+    @MainActor
+    @discardableResult
+    private static func runForegroundModal(
+        for window: NSWindow,
+        _ runModal: () -> NSApplication.ModalResponse
+    ) -> NSApplication.ModalResponse {
+        NSApp.activate()
+        window.orderFrontRegardless()
+        return runModal()
     }
 
     static func automationStatus(_ bundleID: String, prompt: Bool) -> OSStatus {

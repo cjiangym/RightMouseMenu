@@ -38,8 +38,8 @@ targets:
         INFOPLIST_FILE: Config/App-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: RightMouseMenu
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        MARKETING_VERSION: 1.1.0
-        CURRENT_PROJECT_VERSION: 2
+        MARKETING_VERSION: 1.2.0
+        CURRENT_PROJECT_VERSION: 3
         CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
       configs:
         Debug:
@@ -62,8 +62,8 @@ targets:
         ENABLE_APP_SANDBOX: YES
         SKIP_INSTALL: YES
         RMM_DISPLAY_NAME: RightMouseMenu
-        MARKETING_VERSION: 1.1.0
-        CURRENT_PROJECT_VERSION: 2
+        MARKETING_VERSION: 1.2.0
+        CURRENT_PROJECT_VERSION: 3
       configs:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: com.stone.rightmousemenu.dev.findersync
