@@ -69,4 +69,24 @@ Use the real file name the script printed. Notes: a short change list from
 > `xattr -dr com.apple.quarantine /Applications/RightMouseMenu.app`). Then enable the Finder extension in
 > System Settings → General → Login Items & Extensions → Finder.
 
-Finish by giving the user the release URL.
+## 5. Publish and verify the Sparkle update feed
+
+After the GitHub release asset is publicly downloadable, publish the signed appcast to the
+`updates` branch. Installed apps check this feed for new versions. Follow
+[`Scripts/UPDATES.md`](../../../Scripts/UPDATES.md) for the matching Sparkle signing tools and
+the existing production Keychain key. Prepare a plain-text file with the in-app release notes
+and run:
+
+```sh
+SPARKLE_TOOLS_DIR=/absolute/path/to/Sparkle/bin bash Scripts/publish_appcast.sh \
+  v<version> .build/release/RightMouseMenu-<version>-universal.dmg /path/to/update-notes.txt
+```
+
+Use the same DMG uploaded to GitHub. The script checks the public DMG against the local file,
+signs the update, pushes the appcast, and verifies the signature on the public feed.
+Wait for `Verified public signed appcast`, then confirm the public feed's
+`sparkle:shortVersionString` and `sparkle:version` match the released version and build number.
+
+If signing or public verification fails, retry with the same DMG and notes. If the failure
+persists, report the specific blocker and that in-app updating is pending.
+Once verified, give the user the release URL and confirm that in-app updating is available.
