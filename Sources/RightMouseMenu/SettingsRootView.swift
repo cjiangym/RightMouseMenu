@@ -363,6 +363,7 @@ struct ContextMenuSettingsView: View {
 
     @AppStorage(ContextCommand.orderKey, store: SharedSettings.defaults) private var order = ""
     @State private var showsFileTypes = false
+    @State private var showsTerminalHelp = false
     @State private var insertion: CommandInsertion?
     @State private var isDragging = false
 
@@ -407,8 +408,17 @@ struct ContextMenuSettingsView: View {
                             Spacer()
                             if command == .newFile {
                                 Button(localized(showsFileTypes ? "Collapse" : "Expand")) { showsFileTypes.toggle() }
+                            } else if command == .terminal {
+                                Button(localized(showsTerminalHelp ? "Collapse" : "Expand")) { showsTerminalHelp.toggle() }
                             }
                             CommandToggle(command: command, language: language)
+                        }
+                        if command == .terminal && showsTerminalHelp {
+                            Text(localized("If Terminal already has a window open, macOS may open this folder in a new tab when “Prefer tabs when opening documents” is set to “Always”. You can check this setting in System Settings → Desktop & Dock → Windows."))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.leading, 16)
                         }
                         if command == .newFile && showsFileTypes {
                             VStack(alignment: .leading, spacing: 10) {

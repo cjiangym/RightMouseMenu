@@ -73,6 +73,7 @@
 "Tabby did not open a new window." = "Tabby 未能打开新窗口。";
 "Expand" = "展开";
 "Collapse" = "收起";
+"If Terminal already has a window open, macOS may open this folder in a new tab when “Prefer tabs when opening documents” is set to “Always”. You can check this setting in System Settings → Desktop & Dock → Windows." = "如果 Terminal 已有打开的窗口，且“打开文稿时首选标签页”设为“始终”，macOS 可能会将新窗口合并为现有窗口中的标签页。你可以在“系统设置 → 桌面与程序坞 → 窗口”中查看这项偏好。";
 "Drag to reorder" = "拖动以调整顺序";
 "Restore Default Order" = "恢复默认顺序";
 "Restore All" = "全部恢复默认";

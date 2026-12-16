@@ -146,7 +146,7 @@ enum MenuActions {
             let code = errno
             if code == EEXIST {
                 let alert = NSAlert(error: failure("An item with that name already exists. Choose another name."))
-                runForegroundModal(for: alert.window, alert.runModal)
+                runForegroundModal(alert)
                 continue
             }
             if hard && code == EXDEV {
@@ -168,7 +168,7 @@ enum MenuActions {
         alert.accessoryView = input
         alert.window.initialFirstResponder = input
 
-        while runForegroundModal(for: alert.window, alert.runModal) == .alertFirstButtonReturn {
+        while runForegroundModal(alert) == .alertFirstButtonReturn {
             if let ext = SharedSettings.fileExtension(from: input.stringValue) { return ext }
             alert.informativeText = SharedSettings.localized("Use 1–32 letters (A–Z), numbers, hyphens, or underscores.")
             input.selectText(nil)
@@ -203,8 +203,15 @@ enum MenuActions {
     static func report(_ error: Error) {
         DispatchQueue.main.async {
             let alert = NSAlert(error: error)
-            runForegroundModal(for: alert.window, alert.runModal)
+            runForegroundModal(alert)
         }
+    }
+
+    @MainActor
+    @discardableResult
+    private static func runForegroundModal(_ alert: NSAlert) -> NSApplication.ModalResponse {
+        alert.layout()
+        return runForegroundModal(for: alert.window, alert.runModal)
     }
 
     @MainActor
@@ -213,8 +220,30 @@ enum MenuActions {
         for window: NSWindow,
         _ runModal: () -> NSApplication.ModalResponse
     ) -> NSApplication.ModalResponse {
-        NSApp.activate()
+        let mouse = NSEvent.mouseLocation
+        let screen = NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main
+        window.contentView?.layoutSubtreeIfNeeded()
+        if let area = screen?.visibleFrame {
+            window.setFrameOrigin(NSPoint(
+                x: (area.midX - window.frame.width / 2).rounded(),
+                y: (area.midY - window.frame.height / 2).rounded()
+            ))
+        } else {
+            window.center()
+        }
+        let previousLevel = window.level
+        defer { window.level = previousLevel }
+        window.level = .modalPanel
+        window.makeKeyAndOrderFront(nil)
         window.orderFrontRegardless()
+        if !NSApp.isActive {
+            let config = NSWorkspace.OpenConfiguration()
+            config.addsToRecentItems = false
+            config.allowsRunningApplicationSubstitution = false
+            NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: config) { _, error in
+                if error != nil { DispatchQueue.main.async { NSApp.activate() } }
+            }
+        }
         return runModal()
     }
 
@@ -250,11 +279,22 @@ enum MenuActions {
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else {
             throw failure("The selected application is not installed.")
         }
-        switch bundleID {
-        case "com.microsoft.VSCode":
-            NSWorkspace.shared.open(items, withApplicationAt: url, configuration: .init()) { _, error in
+        func openURLs(_ urls: [URL]) {
+            NSWorkspace.shared.open(urls, withApplicationAt: url, configuration: .init()) { _, error in
                 if let error { DispatchQueue.main.async { report(error) } }
             }
+        }
+        // Opening the folder at launch avoids racing the terminal's default window.
+        if bundleID == "com.apple.Terminal" || bundleID == "com.googlecode.iterm2" {
+            let instances = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+            guard instances.contains(where: { $0.isFinishedLaunching && !$0.isTerminated }) else {
+                openURLs([directory])
+                return
+            }
+        }
+        switch bundleID {
+        case "com.microsoft.VSCode":
+            openURLs(items)
         case "org.tabby":
             guard let executable = Bundle(url: url)?.executableURL else { throw failure("Tabby’s launcher was not found.") }
             Task { @MainActor in
