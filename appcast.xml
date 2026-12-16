@@ -6,17 +6,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://raw.githubusercontent.com/w8y56f/RightMouseMenu/updates/appcast.xml</link>
     <sparkle:bundleIdentifier>com.stone.rightmousemenu</sparkle:bundleIdentifier>
     <item>
-      <title>RightMouseMenu 1.2.0</title>
-      <pubDate>Mon, 14 Dec 2026 14:34:26 +0000</pubDate>
-      <sparkle:version>3</sparkle:version>
-      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <title>RightMouseMenu 1.3.0</title>
+      <pubDate>Wed, 16 Dec 2026 02:41:48 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description sparkle:descriptionFormat="plain-text">Bring Finder menu dialogs to the foreground when creating symbolic links, hard links, or custom files.
-Keep retry prompts and error alerts visible above Finder.</description>
-      <enclosure url="https://github.com/w8y56f/RightMouseMenu/releases/download/v1.2.0/RightMouseMenu-1.2.0-universal.dmg" length="2398841" type="application/octet-stream" sparkle:edSignature="FGo/TTWhpuFSPnVtriJv7zjE8hDKPoA6+sC1kUnPomFwWSSlgAeu87chNX9BZjPsPjHbAW6lNHGslgjDDsV3Dg=="></enclosure>
+      <description sparkle:descriptionFormat="plain-text">- Fix duplicate windows when launching iTerm2 or Terminal from Finder. The first session opens in the selected folder.
+- Add guidance for the macOS tab preference under New Terminal here.
+- Center hard link and symbolic link dialogs and bring them above Finder with the filename field focused.</description>
+      <enclosure url="https://github.com/w8y56f/RightMouseMenu/releases/download/v1.3.0/RightMouseMenu-1.3.0-universal.dmg" length="2411418" type="application/octet-stream" sparkle:edSignature="ToqZTvc9uNY522pqfDbYn9hAbzzyEwwoAMshmjIl6VMKyp6VaeMGqXwBbRatVaFceIW6BMfO+zpk2kgocDlqCg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: VcZ947YOlX7IFuOmPqcToDwLGXC00qodAHHbpfsBZ7JvWN4lCdM+qb+1HdbjAzO+ppRbQF7u9hrJ+2g6tGO8DA==
-length: 1463
+edSignature: AGtqgJHg8Jhag+xh5a1DqYe0M9OEMt9D0HXB4D1yHn/mjmInSsUK9RbxQhDytoC66pk1Ak6nHsCdzgofLA3ZAA==
+length: 1596
 -->
